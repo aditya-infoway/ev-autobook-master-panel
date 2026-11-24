@@ -161,13 +161,18 @@ class CompanyController extends Controller
             'orderPrefix','bookingPrefix','docketPrefix','cashPaymentPrefix','cashReceptPrefix',
             'bankPaymentPrefix','bankReceptPrefix','invoicePrefix','journalPrefix','vehicleSrPrefix',
             'workshopPurchasePrefix','jobCardPrefix','password','invoiceType',
-            'businessType','moduleType','rtoPosition'
+            'businessType','moduleType','rtoPosition','purchaseBillSerial'
         ]);
  
        $data['moduleType'] = $request->filled('moduleType')
         ? implode(',', (array) $request->moduleType)
         : null;
         $data['invoiceType'] = $request->invoiceType ? 1 : 0;
+
+        // Allowed values only, default Individual Series
+        $data['purchaseBillSerial'] = in_array($request->purchaseBillSerial, ['Individual Series', 'Common Series'])
+            ? $request->purchaseBillSerial
+            : 'Individual Series';
 
         // Normalize empty date strings to null
         foreach (['birthDate','registrationDate','expiryDate'] as $d) {
@@ -220,7 +225,7 @@ class CompanyController extends Controller
             'orderPrefix','bookingPrefix','docketPrefix','cashPaymentPrefix','cashReceptPrefix',
             'bankPaymentPrefix','bankReceptPrefix','invoicePrefix','journalPrefix','vehicleSrPrefix',
             'workshopPurchasePrefix','jobCardPrefix','password','invoiceType',
-            'businessType','moduleType','rtoPosition'
+            'businessType','moduleType','rtoPosition','purchaseBillSerial'
         ]);
 
         // MODULE TYPE FIX
@@ -233,6 +238,11 @@ class CompanyController extends Controller
         }
 
         $data['invoiceType'] = $request->invoiceType ? 1 : 0;
+
+        // Allowed values only, default Individual Series
+        $data['purchaseBillSerial'] = in_array($request->purchaseBillSerial, ['Individual Series', 'Common Series'])
+            ? $request->purchaseBillSerial
+            : 'Individual Series';
 
         // Normalize dates same as store
         foreach (['birthDate','registrationDate','expiryDate'] as $d) {

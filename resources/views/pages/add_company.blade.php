@@ -200,6 +200,21 @@
                             </div>
                         </div>
                         <div class="col-md-6">
+                            <label class="form-label fw-bold">Purchase & Sale Bill Numbering Type</label>
+                            <div class="d-flex flex-wrap gap-3">
+                                <div class="form-check me-3">
+                                    <input class="form-check-input" type="radio" name="purchaseBillSerial"
+                                        id="purchaseBillSerialParticular" value="Individual Series" checked>
+                                    <label class="form-check-label fw-bold" for="purchaseBillSerialParticular">Individual Series</label>
+                                </div>
+                                <div class="form-check me-3">
+                                    <input class="form-check-input" type="radio" name="purchaseBillSerial"
+                                        id="purchaseBillSerialMerge" value="Common Series">
+                                    <label class="form-check-label fw-bold" for="purchaseBillSerialMerge">Common Series</label>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
                             <label class="form-label fw-bold">GST No</label>
                             <input type="text" class="form-control form-control-solid" id="GSTNo" name="GSTNo" placeholder="GST No" />
                         </div>
@@ -397,6 +412,7 @@ $(document).ready(function () {
                     businessType: { required: true },
                     "moduleType[]": { required: true },
                     rtoPosition: { required: true },
+                    purchaseBillSerial: { required: true },
                     pincode: { required: true },
                     contactNo: { required: true, digits: true },
                     whatsappNo: { required: true, digits: true },
@@ -428,6 +444,7 @@ $(document).ready(function () {
                     businessType: { required: 'Select Business Type' },
                     "moduleType[]": { required: 'Select Module Type' },
                     rtoPosition: { required: 'Enter RTO Position' },
+                    purchaseBillSerial: { required: 'Select Purchase & Sale Bill Numbering Type' },
                     pincode: { required: 'Enter Pincode' },
                     contactNo: { required: 'Enter Contact No', digits: 'Only numbers allowed' },
                     whatsappNo: { required: 'Enter Whatsapp No', digits: 'Only numbers allowed' },
@@ -532,6 +549,10 @@ $(document).ready(function () {
         if (data.rtoPosition) {
             $('input[name="rtoPosition"][value="' + data.rtoPosition + '"]').prop('checked', true);
         }
+
+        // purchaseBillSerial set (default Individual Series)
+        var serial = data.purchaseBillSerial || 'Individual Series';
+        $('input[name="purchaseBillSerial"][value="' + serial + '"]').prop('checked', true);
 
         // prefixes
         $('#purchasePrefix').val(data.purchasePrefix);

@@ -19,7 +19,7 @@ class Company extends Model
         'orderPrefix','bookingPrefix','docketPrefix','cashPaymentPrefix','cashReceptPrefix',
         'bankPaymentPrefix','bankReceptPrefix','invoicePrefix','journalPrefix','vehicleSrPrefix',
         'workshopPurchasePrefix','jobCardPrefix','password','created','updated',
-        'businessType','moduleType','rtoPosition','delete'
+        'businessType','moduleType','rtoPosition','purchaseBillSerial','delete'
     ];
 
     protected $casts = [
