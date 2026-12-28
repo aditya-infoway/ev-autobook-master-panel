@@ -1,0 +1,98 @@
+/* Sign in and verification */
+.login-wrapper.bg-img.auth-screen {
+    background: #fff;
+}
+.login-art { display: none; }
+@media (min-width: 992px) {
+    .login-wrapper.bg-img.auth-screen { background: #041956; }
+    .login-art {
+        display: block;
+        order: 1;
+        width: min(50%, 114.2857vh);
+        margin-inline: auto;
+        height: 100vh;
+        overflow: hidden;
+        background: linear-gradient(155deg, #0b3ba5, #041956 58%, #020e35);
+    }
+    .login-wrapper .login-art img { width: 100%; height: 100%; object-fit: contain; }
+    .login-wrapper .login-art .split-art { width: 200%; max-width: none; transform: translateX(-50%); }
+    .login-wrapper.bg-img.auth-screen .login-content { background: white; backdrop-filter: none; }
+}
+.login-wrapper .login-content.authent-content {
+    flex-direction: column;
+    flex-wrap: nowrap;
+    justify-content: flex-start;
+}
+.login-wrapper .login-content form {
+    height: auto;
+    margin-block: auto 24px;
+}
+.year-drive { width: min(250px, 100%); display: block; margin: 0 auto 5px; overflow: hidden; }
+.year-drive .car { animation: drive 5s ease-in-out infinite; }
+.year-drive .spark { transform-origin: center; transform-box: fill-box; animation: pop 2.5s ease-out infinite; }
+.year-drive .spark:last-child { animation-delay: .55s; }
+@keyframes drive {
+    0% { transform: translateX(-90px); }
+    38%, 64% { transform: translateX(83px); }
+    100% { transform: translateX(255px); }
+}
+@keyframes pop {
+    0%, 75%, 100% { opacity: 0; transform: scale(.25); }
+    25%, 45% { opacity: 1; transform: scale(1); }
+}
+@media (prefers-reduced-motion: reduce) {
+    .year-drive .car, .year-drive .spark { animation: none; }
+}
+.login-support {
+    width: 70%;
+    margin-bottom: auto;
+    text-align: center;
+    color: #15294b;
+    font-size: 12px;
+}
+.login-support strong, .support-options, .support-options a, .support-credit {
+    display: flex; align-items: center; justify-content: center; gap: 8px;
+}
+.login-support strong { font-size: 14px; font-weight: 600; }
+.login-support strong::before, .login-support strong::after {
+    content: ""; flex: 1; height: 1px; background: #dae3f3;
+}
+.support-options { margin: 14px 0 18px; }
+.support-options a { flex: 1; font-weight: 500; color: #003399; }
+.support-options a + a { border-left: 1px solid #dfe6f3; }
+.support-options a:hover, .support-options a:focus-visible { text-decoration: underline; color: #d60918; }
+.support-options i {
+    display: grid; place-items: center; width: 32px; height: 32px;
+    background: #eef4ff; border-radius: 50%; font-size: 18px;
+}
+.support-options .ti-mail { background: #fff0f1; color: #da0a18; }
+.support-credit { flex-wrap: wrap; gap: 4px 12px; color: #596982; font-size: 11px; }
+
+
+@media (max-width: 991.96px) { .login-support { width: 100%; } }
+@media (max-width: 1250px) {
+    .support-options a { flex-direction: column; gap: 4px; font-size: 11px; }
+}
+@media (max-height: 800px) {
+    .login-wrapper .login-content.authent-content { padding-block: 12px; }
+    .login-wrapper .login-content form { margin-bottom: 12px; }
+    .login-userset .bd-5px, .login-userset .login-userheading { margin-block: 10px !important; }
+    .support-options { margin-block: 8px; }
+}
+
+.login-support, .support-options a { overflow-wrap: anywhere; min-width: 0; }
+.login-wrapper img.login-logo-art { max-height: 90px; object-fit: contain; }
+.login-wrapper img.login-gif { max-height: 84px; object-fit: contain; }
+.login-wrapper .otp-custom { min-width: 0; margin: 0 !important; border: 1px solid #b6c6e0; border-radius: 10px !important; color: #003399; }
+.login-wrapper .otp-custom:focus { outline: 2px solid #003399; }
+.otp-input > .d-flex { gap: clamp(4px, 1vw, 12px); }
+.login-wrapper .login-content form { flex-shrink: 0; }
+.login-support { flex-shrink: 0; }
+@media (max-width: 480px) {
+    .login-wrapper .login-content.authent-content { padding-inline: 16px; }
+    .support-options { gap: 2px; }
+    .support-options a { padding-inline: 3px; }
+}
+
+/* Masterbook upload previews */
+.login-art-preview { width: 100%; height: 112px; object-fit: contain; }

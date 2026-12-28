@@ -23,13 +23,15 @@
     <link rel="stylesheet" href="{{ asset('assets/plugins/fontawesome/css/all.min.css') }}">
 
     <!-- Tabler Icon CSS -->
-    <link rel="stylesheet" href="assets/plugins/tabler-icons/tabler-icons.min.css') }}">
+    <link rel="stylesheet" href="{{ asset('assets/plugins/tabler-icons/tabler-icons.min.css') }}">
 
     <!-- Main CSS -->
     <link rel="stylesheet" href="{{ asset('assets/css/style.css') }}">
     <link rel="stylesheet" href="{{ asset('assets/css/custom.css') }}">
 
 
+    @php($page = \App\LoginPage::settings())
+    <link rel="stylesheet" href="{{ asset('assets/css/login.css') }}?v={{ filemtime(public_path('assets/css/login.css')) }}">
 </head>
 
 <body class="account-page">
@@ -38,24 +40,25 @@
     <!-- Main Wrapper -->
         <div class="main-wrapper">
 			<div class="account-content">
-				<div class="login-wrapper bg-img ">
-                    <div class="col-lg-6 p-0">
-                        <div class="login-content">
+				<div class="login-wrapper bg-img auth-screen">
+                <div class="login-art" aria-hidden="true">
+                    <img src="{{ \App\LoginPage::url($page, 'otp') }}" alt="">
+                </div>
+                    <div class="login-content authent-content">
                             <form method="POST" action="{{ route('otp.verify') }}" id="otpForm">
                             @csrf
 
                                 <input type="hidden" name="id" value="{{ $id }}">
                                 <input type="hidden" name="otp" id="otp">
-                                <div class="login-userset">
-                                    <div class="">
-                                        <img src="{{ asset('assets/img/logo-main.png') }}" alt="img">
-                                    </div>
+                                <div class="login-userset mt-0">
+                                    @include('partials.login_brand')
                                     <div class="bd-5px mb-4 mt-3">
 
                                     </div>
                                     <div>
                                         <div class="login-userheading">
-                                            <h3>Email OTP Verification</h3></h4>
+                                            <h3>{{ $page['otp_title'] }}</h3>
+                                            <p class="text-muted mt-2">{{ $page['otp_note'] }}</p>
                                         </div>
                                         <div class="text-center otp-input">
                                             <div class="d-flex align-items-center mb-3">
@@ -78,7 +81,7 @@
                                     </div>
                                 </div>
                             </form>
-                        </div>
+                            @include('partials.login_footer')
                     </div>
                 </div>
 			</div>

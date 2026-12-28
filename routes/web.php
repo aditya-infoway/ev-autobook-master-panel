@@ -45,3 +45,8 @@ Route::delete('/company_register/{id}', [CompanyController::class, 'destroy'])->
 Route::get('/locations/countries', [CompanyController::class, 'countries'])->name('locations.countries');
 Route::get('/locations/states/{countryId}', [CompanyController::class, 'states'])->name('locations.states');
 Route::get('/locations/cities/{stateId}', [CompanyController::class, 'cities'])->name('locations.cities');
+
+Route::get('/login-art/{slot}/{hash}', [\App\LoginPage::class, 'image'])
+    ->where('slot', 'logo|background|otp|car|gif|company|role_(?:banner|admin|sales|service|spare|account)')->where('hash', '[a-f0-9]{64}')->name('login.art');
+Route::get('/login-page', [\App\Http\Controllers\LoginPageController::class, 'edit'])->name('login.page');
+Route::post('/login-page', [\App\Http\Controllers\LoginPageController::class, 'update'])->name('login.page.save');
